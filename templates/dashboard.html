@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Sistem Klinik{% endblock %}
+{% block content %}
+  {% if access_denied %}
+    <div class="alert alert-danger">
+      <h3>ACCESS DENIED (403)</h3>
+      <p>Akun Anda tidak memiliki izin untuk mengakses halaman atau tindakan ini.</p>
+      <a class="btn secondary" href="{{ url_for('dashboard') }}">Kembali ke Dashboard</a>
+    </div>
+  {% else %}
+    <h2>Jadwal &amp; Antrean Klinik</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>No</th>
+          <th>Pasien</th>
+          <th>Dokter</th>
+          <th>Poli</th>
+          <th>Tanggal</th>
+          <th>Jam</th>
+          <th>Keluhan</th>
+          {% if session.get("role") == "ADMIN" %}
+          <th>Aksi</th>
+          {% endif %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in jadwal %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ row["nama_pasien"] }}</td>
+          <td>{{ row["nama_dokter"] }}</td>
+          <td>{{ row["poli"] }}</td>
+          <td>{{ row["tanggal"] }}</td>
+          <td>{{ row["jam"][:5] if row["jam"] and ":" in row["jam"] else row["jam"] }}</td>
+          <td>{{ row["keluhan"] or "-" }}</td>
+          {% if session.get("role") == "ADMIN" %}
+          <td>
+            <a class="btn secondary" href="{{ url_for('edit_jadwal', jadwal_id=row['id']) }}">Edit</a>
+            <form class="inline-form" action="{{ url_for('hapus_jadwal', jadwal_id=row['id']) }}" method="post" onsubmit="return confirm('Hapus jadwal ini?');">
+              <button class="btn danger" type="submit">Hapus</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="8">Belum ada data jadwal klinik.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit Jadwal' if mode == 'edit' else 'Tambah Jadwal' }} — Sistem Klinik{% endblock %}
+{% block content %}
+  <h2>{{ 'Edit Jadwal Kunjungan' if mode == 'edit' else 'Tambah Jadwal Kunjungan' }}</h2>
+
+  <form method="post">
+    <div class="field">
+      <label for="nama_pasien">Nama Pasien</label>
+      <input
+        type="text"
+        id="nama_pasien"
+        name="nama_pasien"
+        value="{{ item['nama_pasien'] if item else '' }}"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="nama_dokter">Nama Dokter</label>
+      <input
+        type="text"
+        id="nama_dokter"
+        name="nama_dokter"
+        value="{{ item['nama_dokter'] if item else '' }}"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="poli">Poli</label>
+      <input
+        type="text"
+        id="poli"
+        name="poli"
+        value="{{ item['poli'] if item else '' }}"
+        placeholder="Contoh: Poli Umum, Poli Gigi"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="tanggal">Tanggal</label>
+      <input
+        type="date"
+        id="tanggal"
+        name="tanggal"
+        value="{{ item['tanggal'] if item else '' }}"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="jam">Jam</label>
+      <input
+        type="time"
+        id="jam"
+        name="jam"
+        value="{{ item['jam'] if item else '' }}"
+        required
+      />
+    </div>
+
+    <div class="field">
+      <label for="keluhan">Keluhan</label>
+      <textarea
+        id="keluhan"
+        name="keluhan"
+        rows="3"
+      >{{ item['keluhan'] if item and item['keluhan'] else '' }}</textarea>
+    </div>
+
+    <button class="btn" type="submit">Simpan</button>
+    <a class="btn secondary" href="{{ url_for('dashboard') }}">Batal</a>
+  </form>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Panel Kelola — Sistem Klinik{% endblock %}
+{% block content %}
+  <h2>Panel Kelola Sistem Klinik</h2>
+  <p>Total Pengguna: <strong>{{ users|length }}</strong> | Total Jadwal: <strong>{{ total_jadwal }}</strong></p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Username</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u["id"] }}</td>
+        <td>{{ u["username"] }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}
